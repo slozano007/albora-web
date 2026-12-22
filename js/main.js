@@ -63,9 +63,8 @@
     window.addEventListener("resize", function () { if (window.innerWidth >= 900) cerrarMenu(); });
   }
 
-  // ---------- Encabezado: sólido al bajar, se esconde al bajar y vuelve al subir ----------
+  // ---------- Encabezado: queda siempre fijo arriba y se vuelve sólido al bajar ----------
   var encabezado = document.querySelector(".encabezado");
-  var ultimoY = window.scrollY;
   var pendiente = false;
   var parallax = reducirMovimiento ? [] : Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
 
@@ -74,11 +73,7 @@
     var y = window.scrollY;
     if (encabezado) {
       encabezado.classList.toggle("solido", y > 40);
-      var menuAbierto = document.body.classList.contains("menu-abierto");
-      encabezado.classList.toggle("oculto", !menuAbierto && y > 600 && y > ultimoY + 4);
-      if (y < ultimoY - 4) encabezado.classList.remove("oculto");
     }
-    ultimoY = y;
     if (parallax.length) {
       var alto = window.innerHeight;
       parallax.forEach(function (el) {
@@ -157,9 +152,16 @@
   // ---------- Galería del producto (miniaturas) ----------
   document.querySelectorAll("[data-galeria]").forEach(function (g) {
     var principal = g.querySelector(".galeria__principal img");
+    // Las fotos apaisadas o cuadradas se muestran enteras, para no cortar el producto
+    function ajustar() { principal.classList.toggle("entera", principal.naturalWidth / principal.naturalHeight > 0.9); }
     g.querySelectorAll("[data-foto]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        if (principal) principal.src = btn.getAttribute("data-foto");
+        if (principal) {
+          principal.onload = ajustar;
+          principal.removeAttribute("srcset");
+          principal.src = btn.getAttribute("data-foto");
+          principal.alt = btn.getAttribute("data-alt") || principal.alt;
+        }
         g.querySelectorAll("[data-foto]").forEach(function (o) { o.removeAttribute("aria-current"); });
         btn.setAttribute("aria-current", "true");
       });
@@ -181,6 +183,8 @@
     });
   }
 
-  // ---------- Año actual en el pie ----------
-  document.querySelectorAll("[data-anio]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  // En celular, la categoría en la que estás queda a la vista en la fila de filtros
+  document.querySelectorAll(".filtros [aria-current='page']").forEach(function (f) {
+    f.parentNode.scrollLeft = f.offsetLeft - f.parentNode.offsetLeft - 20;
+  });
 })();

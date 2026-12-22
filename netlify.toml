@@ -38,3 +38,16 @@
   to = "/404.html"
   status = 404
   force = true
+
+# Direcciones que cambiaron en la segunda versión: los links viejos siguen funcionando.
+[[redirects]]
+  from = "/nosotros/*"
+  to = "/sobre-mi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/producto/bolso-para-el-mat/*"
+  to = "/producto/bolso-mat-pampa/"
+  status = 301
+  force = true

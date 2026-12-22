@@ -1,56 +1,44 @@
 {
+  "portada": "yoga",
   "categorias": [
     {
       "id": "practica",
       "nombre": "Para tu práctica",
-      "bajada": "Piezas para tu momento de pausa, que también quedan lindas en el living.",
-      "foto": "img/categoria-practica.webp"
+      "bajada": "Almohadones, puffs, bolsos y accesorios que acompañan el movimiento, la pausa y el descanso.",
+      "foto": "img/categoria-practica-bolso-800.webp",
+      "foto_alt": "Paloma con el bolso para mat Pampa al hombro"
     },
     {
       "id": "rituales",
       "nombre": "Para tus rituales",
-      "bajada": "Mates, yerberos y objetos de nuestras tradiciones, para el ritual de todos los días.",
-      "foto": "img/categoria-rituales.webp"
+      "bajada": "Mates, yerberos y objetos de nuestras tradiciones.",
+      "foto": "img/categoria-rituales-pava-800.webp",
+      "foto_alt": "Una pava enlozada sobre la cocina y un mate en la mano"
     },
     {
       "id": "hogar",
       "nombre": "Para tu hogar",
-      "bajada": "Telas, cortinas y detalles para habitar la casa con calma.",
-      "foto": "img/categoria-hogar.webp"
+      "bajada": "Textiles y objetos que aportan calidez, belleza y armonía a tus espacios.",
+      "foto": "img/categoria-hogar-800.webp",
+      "foto_alt": "Un caballo visto desde la ventana de una casa de campo"
     }
   ],
   "productos": [
     {
-      "id": "bolso-para-el-mat",
-      "nombre": "Bolso para el mat",
+      "id": "bolso-mat-pampa",
+      "nombre": "Bolso para mat Pampa",
       "articulo": "el",
       "categoria": "practica",
       "precio": "Próximamente",
-      "descripcion": "Para llevar tu mat a clase, al campo o a donde quieras frenar un rato. Tela noble, pensado para acompañarte siempre.",
+      "descripcion": "De inspiración campestre y espíritu natural. Diseñado para llevar cómodo tu mat, tu celu y tu agua, con una estética simple, atemporal y funcional.\nCuenta con bolsillos exteriores, correa para llevar al hombro y cierre superior ajustable.\nUna pieza que reúne comodidad, naturaleza y estilo en cada detalle.",
       "fotos": [
-        "img/productos/bolso-para-el-mat-1.webp"
+        "img/productos/bolso-mat-pampa-1.webp",
+        "img/productos/bolso-mat-pampa-2.webp"
       ],
       "variantes": [],
       "stock": true,
       "por_encargo": false,
-      "link_pago": "",
-      "destacado": true
-    },
-    {
-      "id": "antifaz-de-lavanda",
-      "nombre": "Antifaz de relajación con lavanda",
-      "articulo": "el",
-      "categoria": "practica",
-      "precio": "Próximamente",
-      "descripcion": "Un rato de oscuridad y aroma a lavanda para soltar el día. Ideal para la relajación final o para dormir mejor.",
-      "fotos": [
-        "img/productos/antifaz-de-lavanda-1.webp"
-      ],
-      "variantes": [],
-      "stock": true,
-      "por_encargo": false,
-      "link_pago": "",
-      "destacado": false
+      "link_pago": ""
     },
     {
       "id": "almohadon-de-meditacion",
@@ -58,15 +46,16 @@
       "articulo": "el",
       "categoria": "practica",
       "precio": "Próximamente",
-      "descripcion": "Firme y cómodo para sentarte a meditar. Cuando no lo usás, queda lindo en el living, como un almohadón más de la casa.",
+      "descripcion": "Firme y cómodo, para sentarte a respirar. Acompaña tu práctica y queda lindo en cualquier rincón de tu casa.",
       "fotos": [
-        "img/productos/almohadon-de-meditacion-1.webp"
+        "img/productos/almohadon-2.webp",
+        "img/productos/almohadon-1.webp",
+        "img/productos/almohadon-3.webp"
       ],
       "variantes": [],
       "stock": true,
       "por_encargo": false,
-      "link_pago": "",
-      "destacado": true
+      "link_pago": ""
     },
     {
       "id": "puff-de-meditacion",
@@ -74,15 +63,29 @@
       "articulo": "el",
       "categoria": "practica",
       "precio": "Próximamente",
-      "descripcion": "Una base baja y firme para tu práctica, que en casa funciona también como puff. Sencillo, cálido y hecho para durar.",
+      "descripcion": "Un asiento bajo para bajar el ritmo. Para meditar, leer o compartir unos mates.",
       "fotos": [
-        "img/productos/puff-de-meditacion-1.webp"
+        "img/productos/puff-de-meditacion-provisoria.webp"
       ],
       "variantes": [],
       "stock": true,
       "por_encargo": false,
-      "link_pago": "",
-      "destacado": false
+      "link_pago": ""
+    },
+    {
+      "id": "antifaz-de-lavanda",
+      "nombre": "Antifaz de relajación con lavanda",
+      "articulo": "el",
+      "categoria": "practica",
+      "precio": "Próximamente",
+      "descripcion": "Oscuridad y aroma a lavanda para soltar el día. Para el final de tu práctica o antes de dormir.",
+      "fotos": [
+        "img/productos/antifaz-de-lavanda-provisoria.webp"
+      ],
+      "variantes": [],
+      "stock": true,
+      "por_encargo": false,
+      "link_pago": ""
     },
     {
       "id": "mate",
@@ -90,15 +93,15 @@
       "articulo": "el",
       "categoria": "rituales",
       "precio": "Próximamente",
-      "descripcion": "El primer ritual del día. Un mate para cebar despacio, compartir y empezar la mañana con calma.",
+      "descripcion": "Para el ritual de todos los días. Simple, noble y de nuestras tradiciones.",
       "fotos": [
-        "img/productos/mate-1.webp"
+        "img/productos/mate-campo-1.webp",
+        "img/productos/mate-campo-2.webp"
       ],
       "variantes": [],
       "stock": true,
       "por_encargo": false,
-      "link_pago": "",
-      "destacado": true
+      "link_pago": ""
     },
     {
       "id": "yerbero-albora",
@@ -106,15 +109,14 @@
       "articulo": "el",
       "categoria": "rituales",
       "precio": "Próximamente",
-      "descripcion": "Yerbero artesanal con el isotipo de Albora: el rombo de la guarda pampa con el sol al centro. Para tener a mano en la mesa.",
+      "descripcion": "Para guardar la yerba y tenerla siempre a mano. Con el sello de Albora.",
       "fotos": [
-        "img/productos/yerbero-albora-1.webp"
+        "img/productos/yerbero-albora-provisoria.webp"
       ],
       "variantes": [],
       "stock": true,
       "por_encargo": false,
-      "link_pago": "",
-      "destacado": true
+      "link_pago": ""
     },
     {
       "id": "cortina-para-el-hogar",
@@ -122,15 +124,14 @@
       "articulo": "la",
       "categoria": "hogar",
       "precio": "Próximamente",
-      "descripcion": "Tela liviana que deja pasar la luz de la mañana. Para que la casa se sienta un poco más campo.",
+      "descripcion": "Deja pasar la luz y trae calma a tus espacios.",
       "fotos": [
-        "img/productos/cortina-para-el-hogar-1.webp"
+        "img/productos/cortina-para-el-hogar-provisoria.webp"
       ],
       "variantes": [],
       "stock": true,
       "por_encargo": false,
-      "link_pago": "",
-      "destacado": false
+      "link_pago": ""
     },
     {
       "id": "cortina-de-bano",
@@ -138,15 +139,14 @@
       "articulo": "la",
       "categoria": "hogar",
       "precio": "Próximamente",
-      "descripcion": "Para que el baño también sea un lugar de pausa. Colores de la tierra y una caída suave.",
+      "descripcion": "Un detalle simple que cambia el baño por completo.",
       "fotos": [
-        "img/productos/cortina-de-bano-1.webp"
+        "img/productos/cortina-de-bano-provisoria.webp"
       ],
       "variantes": [],
       "stock": true,
       "por_encargo": false,
-      "link_pago": "",
-      "destacado": false
+      "link_pago": ""
     }
   ]
 }
