@@ -108,8 +108,8 @@ Los originales están en `material/fotos-paloma/`. En `img/` va cada foto en dos
 | `hero-yoga-*`, `hero-caballo-*` | Portada de la home (`-movil-860` es la de celular) | `generar.js` (bloque "Portada de la home") |
 | `campo-paloma-caballo-*` | Qué hace Albora | `index.html` |
 | `paloma-*`, `paloma-campo-*`, `campo-eucaliptos-*`, `franja-caballo-blanco-*` | Sobre mí | `sobre-mi/index.html` |
-| `yoga-portada-almohadon-*` (compu), `yoga-portada-movil-860` (celular), `yoga-practica-1/2/3-*` | Yoga | `yoga/index.html` |
-| `categoria-practica-bolso-*`, `-rituales-*`, `-hogar-*` | Categorías | `productos.json` |
+| `yoga-portada-almohadon-*` (compu), `yoga-portada-movil-860` (celular), `ritual-manos-*`, `yoga-practica-1/2/3-*`, `campo-eucaliptos-*` | Yoga | `yoga/index.html` |
+| `categoria-practica-bolso-*`, `-rituales-pava-*`, `-hogar-*` | Categorías | `productos.json` |
 | `productos/*` | Productos. Las que terminan en `-provisoria` son placas de color hasta tener la foto | `productos.json` |
 | `og-portada.jpg` (1200×630) | Imagen al compartir la web (los productos usan su propia foto) | todas las páginas y `generar.js` |
 | Logos, `favicon-32.png`, `apple-touch-icon.png`, `icono-*.png`, `favicon.ico` | Marca | |

@@ -297,19 +297,25 @@ body.menu-abierto .encabezado { color: var(--marron); }
 }
 
 /* ---------- Yoga ---------- */
-.practicas { display: grid; gap: 2rem; margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
-.practicas .lead { margin: 0; }
-.practicas .datos { margin-bottom: 1.8rem; }
+.practicas__intro { margin-bottom: clamp(2.25rem, 5vw, 4rem); }
+.practicas__intro p { font-size: clamp(1.2rem, 4.8vw, 1.5rem); line-height: 1.55; margin: 0; }
+.opciones { display: grid; gap: 2.5rem; }
+.opcion img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 1.25rem; }
+.opcion h3 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: .4rem; }
+.opcion p { font-size: 1.15rem; margin: 0; }
+.practicas { display: grid; gap: 1.8rem; margin: clamp(3rem, 6vw, 4.5rem) 0; }
 .boton--texto { text-wrap: balance; text-transform: none; letter-spacing: .02em; font-size: 1.02rem; line-height: 1.35; text-align: left; }
-/* Las tres fotos enteras, sin recortar: cada columna es proporcional al ancho de su foto */
-.fotos-practica { display: grid; grid-template-columns: .8333fr .75fr; gap: .5rem; }
+/* Las dos fotos enteras, sin recortar: cada columna es proporcional al ancho de su foto */
+.fotos-practica { display: grid; gap: .5rem; }
 .fotos-practica img { width: 100%; }
-.fotos-practica img:last-child { grid-column: 1 / -1; }
 @media (min-width: 768px) {
-  .fotos-practica { grid-template-columns: .8333fr .75fr .9615fr; gap: .9rem; }
-  .fotos-practica img:last-child { grid-column: auto; }
+  .practicas__intro { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 3vw, 2.5rem); align-items: start; }
+  .practicas__intro .titulo-seccion { margin: 0; }
+  .opciones { grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 3vw, 2.5rem); }
+  .practicas { grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 3vw, 2.5rem); align-items: center; }
+  .practicas .boton { justify-self: start; }
+  .fotos-practica { grid-template-columns: .8333fr .9615fr; gap: .9rem; }
 }
-@media (min-width: 900px) { .practicas { grid-template-columns: 1fr 1fr; gap: clamp(3rem, 6vw, 6rem); align-items: start; } }
 .pronto { font-family: var(--fuente-texto); font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 400; padding: .3rem .7rem; border: 1px solid var(--linea); border-radius: 2rem; color: var(--texto-suave); }
 
 /* ---------- Pie ---------- */
@@ -471,9 +477,13 @@ body.menu-abierto .whatsapp-flotante { opacity: 0; pointer-events: none; }
 .datos div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--linea); }
 .datos dt { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 400; padding-top: .3rem; }
 .datos dd { margin: 0; color: var(--texto-suave); }
-.evento { border: 1px solid var(--linea); padding: clamp(1.5rem, 4vw, 2.25rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; }
-.evento h2 { font-size: clamp(1.7rem, 4vw, 2.1rem); margin: .9rem 0 .3rem; }
-.evento p { margin: 0; }
+.evento { border: 1px solid var(--linea); display: grid; }
+.evento__texto { padding: clamp(1.75rem, 5vw, 4rem); align-self: center; }
+.evento h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 1.1rem 0 .4rem; }
+.evento p { margin: 0 0 1.6rem; font-size: 1.15rem; }
+.evento img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 60%; }
+@media (max-width: 767px) { .evento img { order: -1; } }
+@media (min-width: 768px) { .evento { grid-template-columns: 1fr 1fr; } .evento img { aspect-ratio: 5 / 4; } }
 
 /* Isotipo girando (Origen) */
 .sello-girando { width: clamp(8rem, 22vw, 11rem); margin: 0 auto 2.4rem; animation: girar 40s linear infinite; }
