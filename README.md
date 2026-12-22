@@ -88,13 +88,14 @@ Buscá estos textos en todos los archivos (en VS Code: Ctrl+Shift+F):
 
 | Buscar | Qué es |
 | --- | --- |
-| `FALTA` | Cada dato que falta, marcado en comentarios y en `/cambios/` (fotos, texto de Paloma, horarios, envíos, email, plazos de cambio) |
+| `FALTA` | Cada dato que falta, marcado en comentarios del código, que no se ven en la web (texto de Paloma, horarios, email) |
 | `https://albora.com.ar` | Dominio provisorio. Cambiarlo en todos los archivos (también en `generar.js` y `robots.txt`) |
 | `gtmId: ""` en `js/config.js` | ID de Tag Manager de la cuenta de Paloma |
 | `Próximamente` en `productos.json` | Precios |
 | `Hola, soy Paloma` (en `sobre-mi/index.html`) | Texto provisorio: reemplazarlo por el de Paloma |
 | `Consultar disponibilidad` (en `yoga/index.html`) | Días y horarios de las prácticas |
 | `provisoria` en `productos.json` | Productos sin foto real |
+| `lo coordinamos` (en `cambios/index.html`) | **Pendiente de Paloma:** plazo para cambios, quién paga el envío del cambio y si hay productos sin cambio. Mientras tanto la página dice "Escribime por WhatsApp y lo coordinamos" |
 
 El WhatsApp (`5492213627376`) está en `generar.js` (encabezado, pie, productos) y en los botones de `index.html` y `yoga/index.html`.
 
@@ -107,8 +108,8 @@ Los originales están en `material/fotos-paloma/`. En `img/` va cada foto en dos
 | `hero-yoga-*`, `hero-caballo-*` | Portada de la home (`-movil-860` es la de celular) | `generar.js` (bloque "Portada de la home") |
 | `campo-paloma-caballo-*` | Qué hace Albora | `index.html` |
 | `paloma-*`, `paloma-campo-*`, `campo-eucaliptos-*`, `franja-caballo-blanco-*` | Sobre mí | `sobre-mi/index.html` |
-| `yoga-portada-*`, `yoga-practica-1/2/3-*` | Yoga | `yoga/index.html` |
-| `categoria-practica-*`, `-rituales-*`, `-hogar-*` | Categorías | `productos.json` |
+| `yoga-portada-almohadon-*` (compu), `yoga-portada-movil-860` (celular), `yoga-practica-1/2/3-*` | Yoga | `yoga/index.html` |
+| `categoria-practica-bolso-*`, `-rituales-*`, `-hogar-*` | Categorías | `productos.json` |
 | `productos/*` | Productos. Las que terminan en `-provisoria` son placas de color hasta tener la foto | `productos.json` |
 | `og-portada.jpg` (1200×630) | Imagen al compartir la web (los productos usan su propia foto) | todas las páginas y `generar.js` |
 | Logos, `favicon-32.png`, `apple-touch-icon.png`, `icono-*.png`, `favicon.ico` | Marca | |

@@ -210,7 +210,7 @@ body.menu-abierto .encabezado { color: var(--marron); }
   .hero__contenido { width: 23vw; margin-left: 3.5vw; }
   .hero h1 { margin-bottom: 1.6rem; }
   .hero__frase { font-size: clamp(1.1rem, 2.1vw, 2.6rem); }
-  .hero::after { background: linear-gradient(90deg, rgba(105, 80, 65, .78) 0%, rgba(105, 80, 65, .62) 22%, rgba(105, 80, 65, .1) 42%, rgba(105, 80, 65, 0) 60%), linear-gradient(180deg, rgba(105, 80, 65, .5) 0%, rgba(105, 80, 65, 0) 22%); }
+  .hero::after { background: linear-gradient(90deg, rgba(105, 80, 65, .78) 0%, rgba(105, 80, 65, .62) 22%, rgba(105, 80, 65, .1) 42%, rgba(105, 80, 65, 0) 60%), linear-gradient(180deg, rgba(105, 80, 65, .93) 0%, rgba(105, 80, 65, .89) 8%, rgba(105, 80, 65, .62) 15%, rgba(105, 80, 65, .3) 24%, rgba(105, 80, 65, .09) 33%, rgba(105, 80, 65, 0) 42%); }
   .hero--yoga .hero__foto img { object-position: 50% 33%; }
   .hero--caballo .hero__foto img { object-position: 0 0; }
   .hero--caballo::after { background: linear-gradient(90deg, rgba(105, 80, 65, .78) 0%, rgba(105, 80, 65, .62) 22%, rgba(105, 80, 65, .1) 42%, rgba(105, 80, 65, 0) 60%), linear-gradient(180deg, rgba(105, 80, 65, .88) 0%, rgba(105, 80, 65, .55) 11%, rgba(105, 80, 65, 0) 30%); }
@@ -451,13 +451,17 @@ body.menu-abierto .whatsapp-flotante { opacity: 0; pointer-events: none; }
 .portada .contenedor { padding-top: calc(var(--alto-encabezado) + 3rem); padding-bottom: clamp(2.5rem, 7vw, 4.5rem); }
 .portada .lead { max-width: 30rem; }
 .portada .titulo-pagina { margin-bottom: 1rem; }
-/* Yoga: en celular el texto va sobre el pasto; en compu, sobre la pierna, para que el almohadón se vea entero */
+/* Yoga: en celular el texto va sobre el pasto; en compu, arriba a la izquierda, sobre la cortina: no tapa la mano ni el almohadón */
 .portada--yoga > picture img { object-position: 50% 75%; }
 @media (orientation: portrait) { .portada--yoga { min-height: max(38rem, 72svh); } .portada--yoga .contenedor { padding-bottom: 1.6rem; } .portada--yoga .lead { margin: 0; } }
 @media (orientation: landscape) {
-  .portada--yoga { min-height: min(88vh, 60rem); align-items: center; }
-  .portada--yoga > picture img { object-position: 50% 100%; }
-  .portada--yoga::after { background: linear-gradient(90deg, rgba(105, 80, 65, .72) 0%, rgba(105, 80, 65, .5) 45%, rgba(105, 80, 65, .12) 100%); }
+  .portada--yoga { min-height: max(100svh, 46vw); align-items: start; }
+  .portada--yoga > picture img { object-position: 50% 45%; }
+  .portada--yoga .contenedor { max-width: none; margin: 0; padding: calc(var(--alto-encabezado) + 1.8vw) 0 0 3.5vw; }
+  .portada--yoga .titulo-pagina { font-size: 4.2vw; line-height: 1; margin-bottom: 1vw; }
+  .portada--yoga .titulo-pagina em { display: block; }
+  .portada--yoga .lead { font-size: clamp(1rem, 1.25vw, 1.6rem); line-height: 1.5; max-width: 19vw; text-wrap: balance; margin: 0; }
+  .portada--yoga::after { background: radial-gradient(ellipse 62% 85% at 0% 0%, rgba(105, 80, 65, .9) 0%, rgba(105, 80, 65, .82) 45%, rgba(105, 80, 65, .4) 75%, rgba(105, 80, 65, .06) 100%); }
 }
 .portada--sin-margen { margin-top: calc(var(--alto-encabezado) * -1); }
 
@@ -482,7 +486,6 @@ body.menu-abierto .whatsapp-flotante { opacity: 0; pointer-events: none; }
 .texto-legal ul { padding-left: 1.2rem; margin: 0 0 1.1em; }
 .texto-legal li { margin-bottom: .4rem; }
 .texto-legal .detalle { color: var(--texto-suave); }
-.aviso-falta { border-left: 2px solid var(--bordo); padding: .8rem 1rem; background: rgba(206, 165, 158, .18); font-size: .95rem; }
 
 /* 404 */
 .pagina-404 { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; text-align: center; padding: calc(var(--alto-encabezado) + 2rem) var(--margen) 4rem; }

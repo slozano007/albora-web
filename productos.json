@@ -5,8 +5,8 @@
       "id": "practica",
       "nombre": "Para tu práctica",
       "bajada": "Almohadones, puffs, bolsos y accesorios que acompañan el movimiento, la pausa y el descanso.",
-      "foto": "img/categoria-practica-800.webp",
-      "foto_alt": "Paloma sentada sobre un almohadón de meditación"
+      "foto": "img/categoria-practica-bolso-800.webp",
+      "foto_alt": "Paloma con el bolso para mat Pampa al hombro"
     },
     {
       "id": "rituales",
@@ -48,8 +48,8 @@
       "precio": "Próximamente",
       "descripcion": "Firme y cómodo, para sentarte a respirar. Acompaña tu práctica y queda lindo en cualquier rincón de tu casa.",
       "fotos": [
-        "img/productos/almohadon-1.webp",
         "img/productos/almohadon-2.webp",
+        "img/productos/almohadon-1.webp",
         "img/productos/almohadon-3.webp"
       ],
       "variantes": [],
