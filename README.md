@@ -2,32 +2,47 @@
 
 Web de Albora (@albora.argentina), la marca de Paloma Asprella en City Bell, La Plata. Sitio estático (HTML, CSS y JS), listo para Netlify y armado sobre la base de la web de ADL. Nivel **web completa**: falta el ID de Tag Manager en `js/config.js`.
 
-> **Estado:** todas las páginas terminadas, con **textos provisorios** y las **fotos que había en `material/`** (mockups y texturas del brandbook). Faltan las fotos reales, los precios y algunos datos (ver "Qué reemplazar").
+> **Estado:** segunda versión, con las fotos reales de Paloma. Faltan precios, las fotos de cinco productos y algunos datos (ver "Qué reemplazar").
 
 ## Páginas
 
 | URL | Archivo | Qué tiene |
 | --- | --- | --- |
-| `/` | `index.html` | Hero, almacén (categorías y destacados), qué es Albora, quién soy, yoga, Instagram |
-| `/almacen/` | generada | Todos los productos, con filtro por categoría (botones) |
+| `/` | `index.html` | Portada, qué hace Albora, origen (isotipo girando) y pie |
+| `/almacen/` | generada | Las tres categorías con foto y todos los productos, con filtro |
 | `/almacen/practica/`, `/rituales/`, `/hogar/` | generadas | Una página por categoría |
-| `/producto/<id>/` | generadas | Una página por producto: fotos, precio, variantes, "Lo quiero", link de pago y "Compartir" |
-| `/yoga/` | `yoga/index.html` | Clases, encuentros y retiros (estos dos, "próximamente") |
-| `/nosotros/` | `nosotros/index.html` | Propósito, manifiesto, origen, valores y la historia de Paloma |
+| `/producto/<id>/` | generadas | Una página por producto: fotos, nombre, descripción, precio, "Consultar" (o "Lo quiero") y "Compartir" |
+| `/yoga/` | `yoga/index.html` | Prácticas de yoga, y encuentros y retiros ("próximamente") |
+| `/sobre-mi/` | `sobre-mi/index.html` | Presentación de Paloma, "Volver a lo simple" y tres fotos |
 | `/cambios/` | `cambios/index.html` | Cambios, devoluciones y botón de arrepentimiento (modelo para revisar) |
 | `/privacidad/` | `privacidad/index.html` | Política de privacidad |
 | (cualquier otra) | `404.html` | Página no encontrada |
 
 Las páginas **generadas** las arma `generar.js` a partir de `productos.json`. No se editan a mano: cualquier cambio se pisa la próxima vez que se generan.
 
+Las direcciones viejas (`/nosotros/` y `/producto/bolso-para-el-mat/`) llevan solas a las nuevas: está en `netlify.toml`.
+
+En los textos visibles va siempre "prácticas de yoga". "Clases de yoga en City Bell" queda solo en el título para Google, la descripción y los datos estructurados, porque así lo busca la gente.
+
+## Cambiar la foto de portada (una sola línea)
+
+En `productos.json`, la primera línea de datos dice:
+
+```json
+"portada": "yoga",
+```
+
+Poné `"caballo"` en lugar de `"yoga"` y guardá. Cambia la foto en compu y en celular, y acomoda el velo y el logo.
+
 ## Cómo agregar o cambiar un producto (paso a paso, sin programar)
 
 Todo lo de los productos está en **un solo archivo: `productos.json`**. Se puede editar desde la misma página de GitHub (abrir el archivo → ícono del lápiz → editar → "Commit changes"). Netlify se entera solo, vuelve a armar la web y en un par de minutos el cambio está publicado.
 
 1. **Subí las fotos** a la carpeta `img/productos/` (en GitHub: entrar a la carpeta → "Add file" → "Upload files").
-   - Cuadradas (1000 × 1000), en WebP o JPG, de menos de 200 KB cada una. Para convertirlas y achicarlas sirve [squoosh.app](https://squoosh.app).
+   - Verticales, en proporción 4:5 (1000 × 1250), en WebP o JPG, de menos de 200 KB cada una. Para convertirlas y achicarlas sirve [squoosh.app](https://squoosh.app).
    - Nombre en minúsculas, sin espacios ni tildes: `almohadon-crudo-1.webp`, `almohadon-crudo-2.webp`.
-   - Mejor si se ven lindas en casa, en el living, y no solo en clase.
+   - Opcional: la misma foto a 500 px de ancho, terminada en `-chica` (`almohadon-crudo-1-chica.webp`). Si está, la web la usa sola en las tarjetas y carga más rápido.
+   - Para cambiar una foto, subila con un **nombre nuevo** (`mate-nuevo-1.webp`) y poné ese nombre en `productos.json`. Con el mismo nombre, quien ya visitó la web sigue viendo la vieja.
 2. **Abrí `productos.json`** y copiá un producto entero, desde la `{` hasta la `}`. Pegalo después del último y **poné una coma** entre los dos.
 3. **Completá los datos:**
 
@@ -43,8 +58,7 @@ Todo lo de los productos está en **un solo archivo: `productos.json`**. Se pued
   "variantes": ["Crudo", "Terracota"],
   "stock": true,
   "por_encargo": false,
-  "link_pago": "",
-  "destacado": false
+  "link_pago": ""
 }
 ```
 
@@ -55,13 +69,12 @@ Todo lo de los productos está en **un solo archivo: `productos.json`**. Se pued
 | `articulo` | `"el"` o `"la"`, para el mensaje de WhatsApp ("Quiero **la** Cortina de baño…"). |
 | `categoria` | `"practica"`, `"rituales"` o `"hogar"`. |
 | `precio` | Un número sin puntos ni signo: `28000` se muestra como "$ 28.000". Si todavía no hay precio: `"Próximamente"` (con comillas). |
-| `descripcion` | Dos o tres líneas. |
+| `descripcion` | Dos o tres líneas. Para separar en párrafos, poné `\n` entre uno y otro. |
 | `fotos` | Entre corchetes y con comillas, separadas por comas. La **primera** es la que se ve en la tarjeta y al compartir por WhatsApp o Instagram. Si queda vacía (`[]`), la web muestra sola una tarjeta del color de la categoría con el isotipo. |
 | `variantes` | Colores o modelos: `["Crudo", "Terracota"]`. Si no hay: `[]`. |
 | `stock` | `true` (hay) o `false` (se muestra "Sin stock · Consultar"). |
 | `por_encargo` | `true` muestra "Por encargo". |
 | `link_pago` | El link de pago de Mercado Pago de ese producto, entre comillas. Si está vacío (`""`), no aparece el botón. |
-| `destacado` | `true` para que aparezca en la home (se muestran los primeros 4). |
 
 4. **Guardá** con "Commit changes". Si después de unos minutos la web no cambió, en Netlify → *Deploys* aparece el error: casi siempre es una coma o una comilla de más o de menos. [jsonlint.com](https://jsonlint.com) muestra dónde está.
 
@@ -79,28 +92,28 @@ Buscá estos textos en todos los archivos (en VS Code: Ctrl+Shift+F):
 | `https://albora.com.ar` | Dominio provisorio. Cambiarlo en todos los archivos (también en `generar.js` y `robots.txt`) |
 | `gtmId: ""` en `js/config.js` | ID de Tag Manager de la cuenta de Paloma |
 | `Próximamente` en `productos.json` | Precios |
-| `Hola, soy` (en `index.html` y `nosotros/index.html`) | Texto provisorio "quién soy" y "mi historia": reemplazarlo por el de Paloma |
-| `Días y horarios a coordinar` (en `yoga/index.html`) | Días, horarios, lugar y valor de las clases |
+| `Hola, soy Paloma` (en `sobre-mi/index.html`) | Texto provisorio: reemplazarlo por el de Paloma |
+| `Consultar disponibilidad` (en `yoga/index.html`) | Días y horarios de las prácticas |
+| `provisoria` en `productos.json` | Productos sin foto real |
 
-El WhatsApp (`5492213627376`) está en `generar.js` (encabezado, pie, productos) y en los botones de clases de `index.html` y `yoga/index.html`.
+El WhatsApp (`5492213627376`) está en `generar.js` (encabezado, pie, productos) y en los botones de `index.html` y `yoga/index.html`.
 
 ## Fotos (`img/`)
 
-Cada foto se reemplaza **con el mismo nombre de archivo**, sin tocar el HTML. WebP, menos de 200 KB, con la misma proporción (si no, se recorta sola).
+Los originales están en `material/fotos-paloma/`. En `img/` va cada foto en dos tamaños; el número del nombre es el ancho en píxeles. Para cambiar una, subila con nombre nuevo y actualizá el nombre en el archivo que se indica (el navegador guarda las fotos un año).
 
-| Archivo | Medida | Dónde | Hoy es |
-| --- | --- | --- | --- |
-| `hero.webp` / `hero-movil.webp` | 1920×1080 / 900×1125 | Portada de la home (compu / celular) | Campo dorado de los posts de Instagram |
-| `categoria-practica.webp`, `-rituales`, `-hogar` | 640×800 | Tarjetas de categoría | Mockups del brandbook |
-| `productos/<id>-1.webp` | 1000×1000 | Productos (se cambian desde `productos.json`) | Placeholder de color con el isotipo |
-| `paloma.webp` | 900×1125 | Quién soy (home y Nosotros) | Sello. **[FALTA: foto de Paloma]** |
-| `franja-campo.webp` / `-movil` | 1920×610 / 1000×640 | Franja "Habitar la tierra" (home) | Pastizal de `mockup-06` |
-| `yoga-portada.webp` / `-movil` | 1920×612 / 900×1000 | Portada de Yoga | Pastizal |
-| `yoga-clases.webp` | 640×800 | Clases (Yoga) | Mockup con postura de yoga |
-| `nosotros-proposito.webp`, `nosotros-concepto.webp` | 640×800 | Nosotros | Logo en relieve, textura de crin |
-| `instagram-1.webp` … `instagram-4.webp` | 600×750 | Bloque de Instagram | Posts de @albora.argentina |
-| `og-imagen.jpg` | 1200×630 | Vista previa al compartir (todas menos productos) | Logo sobre el campo |
-| Logos, `favicon-32.png`, `apple-touch-icon.png`, `icono-*.png`, `favicon.ico` | | Marca | Del Drive de Bene Studio (isotipo de favicon) |
+| Archivos | Dónde | Se cambia en |
+| --- | --- | --- |
+| `hero-yoga-*`, `hero-caballo-*` | Portada de la home (`-movil-860` es la de celular) | `generar.js` (bloque "Portada de la home") |
+| `campo-paloma-caballo-*` | Qué hace Albora | `index.html` |
+| `paloma-*`, `paloma-campo-*`, `campo-eucaliptos-*`, `franja-caballo-blanco-*` | Sobre mí | `sobre-mi/index.html` |
+| `yoga-portada-*`, `yoga-practica-1/2/3-*` | Yoga | `yoga/index.html` |
+| `categoria-practica-*`, `-rituales-*`, `-hogar-*` | Categorías | `productos.json` |
+| `productos/*` | Productos. Las que terminan en `-provisoria` son placas de color hasta tener la foto | `productos.json` |
+| `og-portada.jpg` (1200×630) | Imagen al compartir la web (los productos usan su propia foto) | todas las páginas y `generar.js` |
+| Logos, `favicon-32.png`, `apple-touch-icon.png`, `icono-*.png`, `favicon.ico` | Marca | |
+
+En `hero-yoga-movil-860.webp` se extendió el fondo (cortinas arriba y pasto abajo) para que Paloma entre completa en celulares altos.
 
 `material/` es el material original de marca (brandbook, logos, fuentes y fotos). No se publica en la web, pero queda en el repo como referencia.
 
@@ -108,7 +121,7 @@ Cada foto se reemplaza **con el mismo nombre de archivo**, sin tocar el HTML. We
 
 - **Colores:** solo los 7 del brandbook, como variables al principio de `css/styles.css`. Para texto se usa marrón sobre crema (6,6:1), oliva (5:1) y crema sobre bordó, marrón u oliva. Arena, rosa y beige quedan para fondos y detalles.
 - **Tipografías** (en `fonts/`): Funnel Sans (textos y etiquetas), Baskervville Italic (detalles en minúscula) y **Cormorant Garamond en lugar de Cigars**, que es paga. Si compran la licencia web de Cigars: subir los `.woff2` a `fonts/`, sumar su `@font-face` y cambiar `--fuente-titulos` en `css/styles.css`.
-- **Guarda pampa:** `img/guarda.svg`, dibujada sobre la geometría del isotipo. Se usa como franja fina en el manifiesto y en el pie.
+- **Guarda pampa:** `img/guarda.svg`, dibujada sobre la geometría del isotipo. Se usa como franja fina en "Origen", "Volver a lo simple" y el pie.
 - **Animaciones:** atributo `data-revelar` (aparece subiendo; `="aparecer"` solo se funde) y `style="--d:.2s"` para el retraso. Se desactivan si el visitante pidió "reducir movimiento".
 
 ## Medición (Tag Manager)
@@ -122,7 +135,7 @@ Eventos que manda `js/main.js` (al `dataLayer`):
 
 | Evento | Cuándo | Datos |
 | --- | --- | --- |
-| `clic_whatsapp` | Cualquier link a WhatsApp | `ubicacion` (encabezado, flotante, pie, home_yoga, yoga_clases, producto, almacen...) y `producto` si corresponde |
+| `clic_whatsapp` | Cualquier link a WhatsApp | `ubicacion` (encabezado, flotante, pie, home_que_hace, yoga_practicas, yoga_encuentros, producto...) y `producto` si corresponde |
 | `clic_lo_quiero` | "Lo quiero" / "Consultar" de un producto | `producto`, `variante` |
 | `clic_compartir` | "Compartir" | `producto`, `metodo` (`menu_nativo` en celular, `copiar_link` en compu) |
 | `clic_pago` | Link de Mercado Pago | `producto` |
@@ -161,8 +174,8 @@ Nunca pegar el código de Analytics, del Pixel de Meta ni de Google Ads directo 
 ### 5. Perfil de Negocio en Google (Maps)
 1. En [business.google.com](https://business.google.com) (cuenta de Paloma): *Agregar empresa* → "Albora".
 2. Categoría principal: **Centro de yoga** (o *Instructor de yoga*). Secundaria: *Tienda de artículos para el hogar*.
-3. Como da clases en su casa: elegir **no mostrar la dirección** y cargar el área de servicio (City Bell, La Plata, Gonnet, Villa Elisa).
-4. Teléfono +54 9 221 362-7376, web `https://albora.com.ar`, horarios de clase y fotos lindas (logo, isotipo, clases, productos).
+3. Como las prácticas son en su casa: elegir **no mostrar la dirección** y cargar el área de servicio (City Bell, La Plata, Gonnet, Villa Elisa).
+4. Teléfono +54 9 221 362-7376, web `https://albora.com.ar`, horarios de las prácticas y fotos lindas (logo, isotipo, prácticas, productos).
 5. Verificar (Google suele pedir un video o una postal). Después, pedir reseñas a sus alumnas con el link para dejar reseñas.
 
 ## Antes de cada entrega

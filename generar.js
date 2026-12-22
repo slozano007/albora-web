@@ -9,7 +9,7 @@
   1. Arma una página por producto:   /producto/<id>/      (con su vista previa para WhatsApp e Instagram)
   2. Arma una página por categoría:  /almacen/<categoria>/
   3. Arma el almacén completo:       /almacen/            (con filtro por categoría)
-  4. Arma los destacados de la home (los productos con "destacado": true).
+  4. Pone en la home la foto de portada elegida en productos.json ("portada": "yoga" o "caballo").
   5. Pone el mismo encabezado y pie (carpeta plantillas/) en todas las páginas.
   6. Arma sitemap.xml.
 
@@ -38,6 +38,15 @@ datos.productos.forEach((p) => {
 });
 
 const MARCA = "<!-- Página generada por generar.js a partir de productos.json. No editar a mano: los cambios se pisan. -->";
+
+// ---------- Portada de la home ----------
+// Se elige en productos.json, en la línea "portada". Las fotos están en img/hero-<nombre>-1920, -1280 y -movil-860.
+const PORTADAS = {
+  yoga: { alt: "Paloma en una postura de yoga sobre el pasto, frente a un ventanal con cortinas claras", ancho: 1920, alto: 1281, altoMovil: 1870 },
+  caballo: { alt: "Paloma acariciando a un caballo en el campo", ancho: 1920, alto: 1061, altoMovil: 1115 },
+};
+const portada = PORTADAS[datos.portada] ? datos.portada : "yoga";
+if (portada !== datos.portada) console.warn(`Aviso: "portada" dice "${datos.portada}". Tiene que ser "yoga" o "caballo". Se usa "yoga".`);
 
 // ---------- Utilidades ----------
 const esc = (s) => String(s == null ? "" : s)
@@ -83,6 +92,23 @@ function paginasHtml(dir = RAIZ, lista = []) {
   return lista;
 }
 
+// Medidas de una foto WebP (para no deformarla ni mover la página mientras carga)
+function medidas(foto) {
+  try {
+    const b = fs.readFileSync(path.join(RAIZ, foto));
+    const tipo = b.toString("latin1", 12, 16);
+    if (tipo === "VP8 ") return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+    if (tipo === "VP8L") { const n = b.readUInt32LE(21); return [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1]; }
+    if (tipo === "VP8X") return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+  } catch (e) { console.warn(`Aviso: no se encontró la foto "${foto}".`); }
+  return [1000, 1250];
+}
+// Si existe una versión "-chica" de la foto (500 px de ancho), se usa en el celular
+function srcset(foto) {
+  const chica = foto.replace(/(\.\w+)$/, "-chica$1");
+  return fs.existsSync(path.join(RAIZ, chica)) ? ` srcset="/${esc(chica)} 500w, /${esc(foto)} ${medidas(foto)[0]}w"` : "";
+}
+
 // ---------- Piezas ----------
 const ISOTIPO_CREMA = '<img src="/img/isotipo-crema.webp" alt="" width="96" height="96">';
 
@@ -90,14 +116,14 @@ function fotoProducto(p, i = 0, { lazy = true, sizes = "(min-width: 1100px) 25vw
   const foto = (p.fotos || [])[i];
   if (!foto) return `<div class="foto-pendiente foto-pendiente--${esc(p.categoria)}">${ISOTIPO_CREMA}${esc(p.nombre)}</div>`;
   const alt = i === 0 ? `${p.nombre} de Albora` : `${p.nombre} de Albora, foto ${i + 1}`;
-  return `<img src="/${esc(foto)}" alt="${esc(alt)}" width="1000" height="1000" sizes="${sizes}"${lazy ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"'}>`;
+  const [w, h] = medidas(foto);
+  return `<img src="/${esc(foto)}"${srcset(foto)} alt="${esc(alt)}" width="${w}" height="${h}" sizes="${sizes}"${lazy ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"'}>`;
 }
 
 function tarjeta(p, i = 0) {
   return `      <li data-categoria="${esc(p.categoria)}" data-revelar style="--d:${(i % 4) * 0.08}s">
         <a class="producto-tarjeta" href="/producto/${esc(p.id)}/">
           <div class="producto-tarjeta__foto">${fotoProducto(p)}</div>
-          <span class="producto-tarjeta__categoria">${esc(catPorId[p.categoria].nombre)}</span>
           <h3 class="producto-tarjeta__nombre">${esc(p.nombre)}</h3>
           <p class="producto-tarjeta__precio">${esc(estadoPrecio(p))}</p>
         </a>
@@ -122,7 +148,8 @@ ${items.map((it, i) => i < items.length - 1
 // ---------- Página completa ----------
 function pagina({ ruta, titulo, descripcion, ogTitulo, ogDescripcion, ogImagen, ogImagenAlt, ogTipo = "website", ogExtra = "", schema = [], contenido, precargar = "" }) {
   const url = abs(ruta);
-  const img = ogImagen ? abs(ogImagen) : abs("/img/og-imagen.jpg");
+  const img = ogImagen ? abs(ogImagen) : abs("/img/og-portada.jpg");
+  const [ogAncho, ogAlto] = ogImagen ? medidas(ogImagen.replace(/^\//, "")) : [1200, 630];
   const esJpg = /\.jpe?g$/i.test(img);
   return `<!DOCTYPE html>
 <html lang="es-AR">
@@ -143,9 +170,9 @@ function pagina({ ruta, titulo, descripcion, ogTitulo, ogDescripcion, ogImagen, 
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${img}">
   <meta property="og:image:type" content="${esJpg ? "image/jpeg" : "image/webp"}">
-  <meta property="og:image:width" content="${ogImagen ? 1000 : 1200}">
-  <meta property="og:image:height" content="${ogImagen ? 1000 : 630}">
-  <meta property="og:image:alt" content="${esc(ogImagenAlt || "Albora · Yoga, campo y ritual")}">
+  <meta property="og:image:width" content="${ogAncho}">
+  <meta property="og:image:height" content="${ogAlto}">
+  <meta property="og:image:alt" content="${esc(ogImagenAlt || "Paloma practicando yoga frente al campo, con el logo de Albora")}">
 ${ogExtra}  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(ogTitulo || titulo)}">
   <meta name="twitter:description" content="${esc(ogDescripcion || descripcion)}">
@@ -190,18 +217,6 @@ ${items.map((it) => comoBotones
       </div>`;
 }
 
-const ayuda = (ubicacion) => `
-  <section class="seccion seccion--compacta centrado">
-    <div class="contenedor">
-      <img class="isotipo-chico" src="/img/isotipo-arena.webp" alt="" width="96" height="96" loading="lazy">
-      <h2 class="titulo-seccion titulo-seccion--chico">¿Buscás algo <em>especial</em>?</h2>
-      <p class="lead">Escribime y lo vemos: colores, medidas o un regalo para alguien.</p>
-      <a class="boton" href="${wa("Hola Paloma! Vi el almacén de Albora y quería consultarte por algo especial 🌾")}" target="_blank" rel="noopener" data-ubicacion="${ubicacion}">
-        <svg aria-hidden="true"><use href="#i-whatsapp"/></svg> Escribime por WhatsApp
-      </a>
-    </div>
-  </section>`;
-
 // ---------- 1. Página de producto ----------
 function paginaProducto(p) {
   const cat = catPorId[p.categoria];
@@ -231,7 +246,7 @@ function paginaProducto(p) {
     ? `<div class="galeria" data-galeria>
           <div class="galeria__principal">${fotoProducto(p, 0, { lazy: false, sizes: "(min-width: 900px) 50vw, 100vw" })}</div>
           <ul class="galeria__miniaturas">
-${fotos.map((f, i) => `            <li><button type="button" data-foto="/${esc(f)}" aria-label="Ver foto ${i + 1}"${i === 0 ? ' aria-current="true"' : ""}><img src="/${esc(f)}" alt="" width="1000" height="1000" loading="lazy" decoding="async"></button></li>`).join("\n")}
+${fotos.map((f, i) => `            <li><button type="button" data-foto="/${esc(f)}" data-alt="${esc(p.nombre)} de Albora${i ? ", foto " + (i + 1) : ""}" aria-label="Ver foto ${i + 1}"${i === 0 ? ' aria-current="true"' : ""}><img src="/${esc(f)}"${srcset(f)} sizes="80px" alt="" width="80" height="100" loading="lazy" decoding="async"></button></li>`).join("\n")}
           </ul>
         </div>`
     : `<div class="galeria"><div class="galeria__principal">${fotoProducto(p, 0, { lazy: false, sizes: "(min-width: 900px) 50vw, 100vw" })}</div></div>`;
@@ -242,16 +257,9 @@ ${fotos.map((f, i) => `            <li><button type="button" data-foto="/${esc(f
 ${variantes.map((v, i) => `            <label class="variante"><input type="radio" name="variante" value="${esc(v)}"${i === 0 ? " checked" : ""}><span>${esc(v)}</span></label>`).join("\n")}
           </fieldset>` : "";
 
-  const notas = [];
-  if (p.por_encargo && !sinStock) notas.push(`<p class="producto__nota"><strong>Por encargo.</strong> Se hace especialmente para vos. Escribime y te cuento los tiempos.</p>`);
-  if (!conPrecio && !sinStock) notas.push(`<p class="producto__nota">Muy pronto con precio. Mientras tanto, escribime y te cuento todo.</p>`);
-
   const pago = p.link_pago && !sinStock
     ? `\n            <a class="boton boton--ancho" href="${esc(p.link_pago)}" target="_blank" rel="noopener" data-evento="pago" data-producto="${esc(p.nombre)}">Pagar con Mercado Pago</a>`
     : "";
-
-  const relacionados = productos.filter((o) => o.id !== p.id && o.categoria === p.categoria)
-    .concat(productos.filter((o) => o.categoria !== p.categoria)).slice(0, 4);
 
   const { html: htmlMigas, schema: schemaMigas } = migas([
     { nombre: "Inicio", url: "/" }, { nombre: "Almacén", url: "/almacen/" },
@@ -268,7 +276,7 @@ ${variantes.map((v, i) => `            <label class="variante"><input type="radi
     sku: p.id,
     category: cat.nombre,
     brand: { "@type": "Brand", name: "Albora" },
-    image: fotos.length ? fotos.map(abs) : [abs("/img/og-imagen.jpg")],
+    image: fotos.length ? fotos.map(abs) : [abs("/img/og-portada.jpg")],
     url: abs(ruta),
   };
   // Google pide precio para mostrar la oferta: se agrega solo cuando el producto tiene precio cargado.
@@ -287,7 +295,8 @@ ${variantes.map((v, i) => `            <label class="variante"><input type="radi
     ? `  <meta property="product:price:amount" content="${n}">\n  <meta property="product:price:currency" content="ARS">\n`
     : "";
   const desc = String(p.descripcion || "").trim();
-  const descCorta = desc.length > 150 ? desc.slice(0, 147).replace(/\s+\S*$/, "") + "…" : desc;
+  const descPlana = desc.replace(/\s+/g, " ");
+  const descCorta = descPlana.length > 150 ? descPlana.slice(0, 147).replace(/\s+\S*$/, "") + "…" : descPlana;
 
   const contenido = `
   <section class="seccion seccion--producto">
@@ -296,13 +305,11 @@ ${variantes.map((v, i) => `            <label class="variante"><input type="radi
       <div class="producto">
         ${galeria}
         <div class="producto__info">
-          <a class="etiqueta producto__categoria" href="/almacen/${cat.id}/">${esc(cat.nombre)}</a>
           <h1 class="producto__nombre">${esc(p.nombre)}</h1>
-          <p class="producto__precio">${esc(estadoPrecio(p))}</p>
           <div class="producto__descripcion">
             ${desc.split(/\n+/).map((par) => `<p>${esc(par)}</p>`).join("\n            ")}
-          </div>${selectorVariantes}
-          ${notas.join("\n          ")}
+          </div>
+          <p class="producto__precio">${esc(estadoPrecio(p))}</p>${selectorVariantes}
           <div class="producto__acciones">
             <a class="boton boton--lleno boton--ancho" href="${base}${encodeURIComponent(mensaje)}" target="_blank" rel="noopener" data-evento="lo_quiero" data-ubicacion="producto" data-producto="${esc(p.nombre)}" data-articulo="${esc(articulo(p))}" data-variante="${esc(v0)}" data-base="${base}" data-modo="${conPrecio && !sinStock ? "quiero" : "consultar"}">
               <svg aria-hidden="true"><use href="#i-whatsapp"/></svg> ${esc(etiqueta)}
@@ -311,25 +318,8 @@ ${variantes.map((v, i) => `            <label class="variante"><input type="radi
               <svg aria-hidden="true"><use href="#i-compartir"/></svg> <span class="texto">Compartir</span>
             </button>
           </div>
-          <ul class="producto__detalles">
-            <li><span class="detalle">hecho con calma</span> Coordinamos el pago y la entrega por WhatsApp.</li>
-            <li><span class="detalle">retiro o envío</span> Retiro en City Bell. <!-- [FALTA: ¿hace envíos? ¿a dónde y con qué costo?] --> Consultá por envíos.</li>
-            <li><span class="detalle">cambios</span> <a href="/cambios/">Ver cambios y devoluciones</a></li>
-          </ul>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="seccion seccion--relacionados">
-    <div class="contenedor">
-      <div class="encabezado-seccion encabezado-seccion--fila">
-        <h2 class="titulo-seccion titulo-seccion--chico">También te puede <em>gustar</em></h2>
-        <a class="enlace" href="/almacen/">Ver todo <span aria-hidden="true">→</span></a>
-      </div>
-      <ul class="productos">
-${relacionados.map(tarjeta).join("\n")}
-      </ul>
     </div>
   </section>`;
 
@@ -343,7 +333,7 @@ ${relacionados.map(tarjeta).join("\n")}
     ogImagenAlt: `${p.nombre} de Albora`,
     ogTipo: "product",
     ogExtra,
-    precargar: fotos[0] ? `  <link rel="preload" as="image" href="/${esc(fotos[0])}" fetchpriority="high">\n` : "",
+    
     schema: [schemaProducto, schemaMigas],
     contenido,
   });
@@ -353,7 +343,7 @@ ${relacionados.map(tarjeta).join("\n")}
 const SEO_CATEGORIA = {
   practica: { titulo: "Almohadón y puff de meditación, bolso para el mat", clave: "almohadón de meditación, puff de meditación, bolso para el mat y antifaz de lavanda" },
   rituales: { titulo: "Mates y yerbero artesanal", clave: "mates, yerbero artesanal y objetos de nuestras tradiciones" },
-  hogar: { titulo: "Cortinas y deco para el hogar", clave: "cortinas para el hogar y el baño, almohadones y deco con colores de la tierra" },
+  hogar: { titulo: "Cortinas y deco para el hogar", clave: "cortina para el hogar y cortina de baño" },
 };
 
 function paginaCategoria(c) {
@@ -369,11 +359,10 @@ function paginaCategoria(c) {
       ${htmlMigas}
       <div class="cabecera-pagina__fila">
         <div>
-          <span class="etiqueta">El almacén · ${String(categorias.indexOf(c) + 1).padStart(2, "0")}</span>
           <h1 class="titulo-pagina">${esc(c.nombre)}</h1>
           <p class="lead">${esc(c.bajada)}</p>
         </div>
-${c.foto ? `        <div class="cabecera-pagina__foto"><img src="/${esc(c.foto)}" alt="" width="640" height="800" fetchpriority="high"></div>\n` : ""}      </div>
+${c.foto ? `        <div class="cabecera-pagina__foto"><img src="/${esc(c.foto)}" alt="${esc(c.foto_alt)}" width="800" height="1000" fetchpriority="high"></div>\n` : ""}      </div>
       ${pestanas(c.id, false)}
     </div>
   </section>
@@ -385,8 +374,7 @@ ${c.foto ? `        <div class="cabecera-pagina__foto"><img src="/${esc(c.foto)}
 ${lista.length ? lista.map(tarjeta).join("\n") : `        <li class="vacio detalle">muy pronto, productos nuevos.</li>`}
       </ul>
     </div>
-  </section>
-${ayuda("categoria_" + c.id)}`;
+  </section>`;
 
   return pagina({
     ruta,
@@ -409,38 +397,69 @@ function paginaAlmacen() {
   <section class="seccion cabecera-pagina">
     <div class="contenedor">
       ${htmlMigas}
-      <div class="cabecera-pagina__fila cabecera-pagina__fila--solo">
-        <div>
-          <span class="etiqueta">El almacén</span>
-          <h1 class="titulo-pagina">Para habitar <em>la</em> calma</h1>
-          <p class="lead">Objetos simples para tu práctica, tus rituales y tu casa. Elegí el que te guste y escribime por WhatsApp: lo coordinamos.</p>
-        </div>
+      <div class="cabecera-pagina__fila cabecera-pagina__fila--titulo">
+        <h1 class="titulo-pagina">Para habitar <em>la</em> calma</h1>
+        <p class="lead">Objetos simples para acompañar tu práctica, tus rituales y tu hogar.</p>
       </div>
-      ${pestanas("todo", true)}
+      <div class="categorias">
+${categorias.map((c, i) => {
+    const chica = c.foto.replace("-800.", "-500.");
+    const set = chica !== c.foto && fs.existsSync(path.join(RAIZ, chica)) ? ` srcset="/${esc(chica)} 500w, /${esc(c.foto)} 800w" sizes="(min-width: 700px) 30vw, 40vw"` : "";
+    return `        <a class="categoria" href="/almacen/${esc(c.id)}/">
+          <div class="categoria__foto"><img src="/${esc(c.foto)}"${set} alt="${esc(c.foto_alt)}" width="800" height="1000"${i ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"'}></div>
+          <div class="categoria__texto">
+            <h2>${esc(c.nombre)}</h2>
+            <p>${esc(c.bajada)}</p>
+          </div>
+        </a>`;
+  }).join("\n")}
+      </div>
     </div>
   </section>
 
   <section class="seccion seccion--grilla">
     <div class="contenedor">
+      ${pestanas("todo", true)}
       <h2 class="visually-hidden">Productos</h2>
       <ul class="productos" aria-live="polite">
 ${productos.map(tarjeta).join("\n")}
       </ul>
     </div>
-  </section>
-${ayuda("almacen")}`;
+  </section>`;
   return pagina({
     ruta: "/almacen/",
     titulo: "Almacén Albora: almohadones de meditación, mates y yerberos artesanales | City Bell",
     descripcion: "Objetos para tu práctica, tus rituales y tu hogar: almohadón y puff de meditación, bolso para el mat, mates, yerbero artesanal y cortinas. City Bell, La Plata.",
     ogTitulo: "El almacén de Albora",
-    ogDescripcion: "Objetos simples para tu práctica, tus rituales y tu casa.",
+    ogDescripcion: "Objetos simples para acompañar tu práctica, tus rituales y tu hogar.",
     schema: [schemaMigas, {
       "@type": "CollectionPage", name: "Almacén Albora", url: abs("/almacen/"),
       hasPart: productos.map((p) => ({ "@type": "Product", name: p.nombre, url: abs(`/producto/${p.id}/`) })),
     }],
     contenido,
   });
+}
+
+// ---------- 4. Portada de la home ----------
+// Pantallas verticales (celular, tablet): foto "movil". Apaisadas (compu): la grande, con el logo a la izquierda.
+const setPortada = () => `/img/hero-${portada}-1280.webp 1280w, /img/hero-${portada}-1920.webp 1920w`;
+const precargaPortada = () => `  <link rel="preload" as="image" href="/img/hero-${portada}-movil-860.webp" media="(orientation: portrait)" fetchpriority="high">
+  <link rel="preload" as="image" href="/img/hero-${portada}-1920.webp" imagesrcset="${setPortada()}" imagesizes="100vw" media="(orientation: landscape)" fetchpriority="high">`;
+function bloquePortada() {
+  const f = PORTADAS[portada];
+  return `  <section class="hero hero--${portada}" aria-label="Bienvenida">
+    <picture class="hero__foto">
+      <source media="(orientation: portrait)" srcset="/img/hero-${portada}-movil-860.webp" width="860" height="${f.altoMovil}">
+      <img src="/img/hero-${portada}-1920.webp" srcset="${setPortada()}" sizes="100vw" alt="${esc(f.alt)}" width="${f.ancho}" height="${f.alto}" fetchpriority="high">
+    </picture>
+    <div class="hero__contenido">
+      <h1>
+        <img src="/img/logo-principal-crema.webp" srcset="/img/logo-principal-crema-520.webp 520w, /img/logo-principal-crema.webp 900w" sizes="(orientation: portrait) 72vw, 23vw" alt="Albora · Yoga, campo y ritual" width="900" height="283">
+        <span class="visually-hidden"> en City Bell, La Plata</span>
+      </h1>
+      <p class="hero__frase">Una pausa <em>en medio del</em> ruido.</p>
+    </div>
+  </section>`;
 }
 
 // ---------- Encabezado y pie compartidos ----------
@@ -452,7 +471,7 @@ function completar(html, ruta) {
   const actual = (s) => (seccion === s || (s === "almacen" && seccion === "producto") ? ' aria-current="page"' : "");
   return html
     .replace(/\{\{clase_encabezado\}\}/g, esHome ? "" : " encabezado--claro")
-    .replace(/\{\{actual:(\w+)\}\}/g, (_, s) => actual(s))
+    .replace(/\{\{actual:([\w-]+)\}\}/g, (_, s) => actual(s))
     .replace(/\{\{whatsapp\}\}/g, SITIO.whatsapp)
     .replace(/\{\{whatsapp_visible\}\}/g, SITIO.whatsappVisible)
     .replace(/\{\{mensaje_general\}\}/g, encodeURIComponent(SITIO.mensajeGeneral));
@@ -481,7 +500,8 @@ for (const ruta of paginasHtml()) {
   let html = antes;
   html = reemplazarBloque(html, "encabezado", completar(plantilla("encabezado.html"), ruta));
   html = reemplazarBloque(html, "pie", completar(plantilla("pie.html"), ruta));
-  html = reemplazarBloque(html, "destacados", productos.filter((p) => p.destacado).slice(0, 4).map(tarjeta).join("\n"));
+  html = reemplazarBloque(html, "precarga", precargaPortada());
+  html = reemplazarBloque(html, "portada", bloquePortada());
   if (html !== antes) { fs.writeFileSync(ruta, html); cambios++; }
 }
 
@@ -490,7 +510,7 @@ const hoy = new Date().toISOString().slice(0, 10);
 const urls = ["/", "/almacen/"]
   .concat(categorias.map((c) => `/almacen/${c.id}/`))
   .concat(productos.map((p) => `/producto/${p.id}/`))
-  .concat(["/yoga/", "/nosotros/", "/cambios/", "/privacidad/"]);
+  .concat(["/sobre-mi/", "/yoga/", "/cambios/", "/privacidad/"]);
 fs.writeFileSync(path.join(RAIZ, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Generado por generar.js. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
